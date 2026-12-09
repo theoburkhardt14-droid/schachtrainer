@@ -5,7 +5,7 @@ import Openings from "./pages/Openings.jsx";
 import History from "./pages/History.jsx";
 import Challenges from "./pages/Challenges.jsx";
 import { load, save } from "./lib/storage.js";
-import Appearance from "./components/Appearance.jsx";
+import Settings from "./components/Settings.jsx";
 import { useSettings, pieceUrl } from "./lib/settings.jsx";
 
 const TABS = [
@@ -76,32 +76,30 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <div className="view-btns">
-          <button
-            className={`view-btn ${kino ? "on" : ""}`}
-            onClick={() => setKino((v) => !v)}
-            title="Kinomodus: großes Brett, Rest darunter (Taste K)"
-            aria-pressed={kino}
-          >
-            <span aria-hidden>▭</span>
-            <span className="lbl">Kino</span>
-          </button>
-          {canFull && (
-            <button
-              className={`view-btn ${full ? "on" : ""}`}
-              onClick={toggleFull}
-              title="Vollbild an/aus (Taste F, Esc beendet)"
-              aria-pressed={full}
-            >
-              <span aria-hidden>{full ? "⤡" : "⤢"}</span>
-              <span className="lbl">Vollbild</span>
-            </button>
-          )}
-          <button className="look-btn" onClick={() => setShowLook((v) => !v)} title="Brett & Figuren">
-            🎨 <span className="lbl">Aussehen</span>
-          </button>
-        </div>
-        {showLook && <Appearance onClose={() => setShowLook(false)} />}
+        <button
+          className={`gear-btn ${showLook ? "on" : ""}`}
+          onClick={() => setShowLook((v) => !v)}
+          title="Einstellungen"
+          aria-label="Einstellungen"
+          aria-expanded={showLook}
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M19.14 12.94a7.07 7.07 0 0 0 .05-.94 7.07 7.07 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.65 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54c.04.24.25.42.5.42h3.84c.25 0 .46-.18.5-.42l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"
+            />
+          </svg>
+        </button>
+        {showLook && (
+          <Settings
+            onClose={() => setShowLook(false)}
+            kino={kino}
+            setKino={setKino}
+            full={full}
+            toggleFull={toggleFull}
+            canFull={canFull}
+          />
+        )}
       </header>
       <main>
         {tab === "puzzles" && (

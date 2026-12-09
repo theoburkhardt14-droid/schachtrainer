@@ -1,15 +1,16 @@
 import { useEffect, useRef } from "react";
 import { PIECE_SETS, BOARD_THEMES, useSettings, pieceUrl } from "../lib/settings.jsx";
 import { playCapture, playCheck } from "../lib/sound.js";
+import Switch from "./Switch.jsx";
 
-/** Popover zur Auswahl von Figurenset und Brettfarben. */
-export default function Appearance({ onClose }) {
+/** Einstellungen hinter dem Zahnrad: Ansicht (Kino/Vollbild), Figuren, Brett und Töne. */
+export default function Settings({ onClose, kino, setKino, full, toggleFull, canFull }) {
   const { pieceSet, setPieceSet, boardTheme, setBoardTheme, soundOn, setSoundOn } = useSettings();
   const ref = useRef(null);
 
   useEffect(() => {
     const onDown = (e) => {
-      if (ref.current && !ref.current.contains(e.target) && !e.target.closest(".look-btn")) onClose();
+      if (ref.current && !ref.current.contains(e.target) && !e.target.closest(".gear-btn")) onClose();
     };
     const onKey = (e) => e.key === "Escape" && onClose();
     document.addEventListener("pointerdown", onDown);
@@ -23,7 +24,28 @@ export default function Appearance({ onClose }) {
   const theme = BOARD_THEMES.find((t) => t.id === boardTheme) ?? BOARD_THEMES[0];
 
   return (
-    <div className="look-pop panel" ref={ref}>
+    <div className="look-pop settings-pop panel" ref={ref} role="dialog" aria-label="Einstellungen">
+      <div className="settings-head">
+        <h2>Einstellungen</h2>
+        <button className="ghost small" onClick={onClose} aria-label="Schließen">
+          ✕
+        </button>
+      </div>
+
+      <h3>Ansicht</h3>
+      <div className="settings-rows">
+        <div className="settings-row">
+          <Switch checked={kino} onChange={setKino} label="Kinomodus" />
+          <span className="muted small">Großes Brett, Bedienung darunter · Taste K</span>
+        </div>
+        {canFull && (
+          <div className="settings-row">
+            <Switch checked={full} onChange={() => toggleFull()} label="Vollbild" />
+            <span className="muted small">Ohne Browserleisten · Taste F, Esc beendet</span>
+          </div>
+        )}
+      </div>
+
       <h3>Figuren</h3>
       <div className="set-grid">
         {PIECE_SETS.map((s) => (
@@ -40,6 +62,7 @@ export default function Appearance({ onClose }) {
           </button>
         ))}
       </div>
+
       <h3>Brett</h3>
       <div className="theme-row">
         {BOARD_THEMES.map((t) => (
@@ -54,14 +77,21 @@ export default function Appearance({ onClose }) {
           </button>
         ))}
       </div>
+
       <h3>Töne</h3>
-      <label className="sound-toggle">
-        <input type="checkbox" checked={soundOn} onChange={(e) => setSoundOn(e.target.checked)} />
-        Klick beim Schlagen (wie Golfbälle) und Klack bei Schach
-        <button className="ghost small" onClick={() => { playCapture(); setTimeout(playCheck, 450); }}>
+      <div className="settings-row">
+        <Switch checked={soundOn} onChange={setSoundOn} label="Geräusche" />
+        <span className="muted small">Klick beim Schlagen, Klack bei Schach</span>
+        <button
+          className="ghost small"
+          onClick={() => {
+            playCapture();
+            setTimeout(playCheck, 450);
+          }}
+        >
           ▶ Probehören
         </button>
-      </label>
+      </div>
     </div>
   );
 }
