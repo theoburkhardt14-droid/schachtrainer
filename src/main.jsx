@@ -3,6 +3,9 @@ import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import { SettingsProvider } from "./lib/settings.jsx";
 import "./styles.css";
+import { startUpdateCheck } from "./lib/update.js";
+
+startUpdateCheck();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
