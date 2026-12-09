@@ -1,0 +1,12 @@
+import { Chess } from "chess.js";
+import { describeMove } from "../src/lib/coach.js";
+const t = (fen, san) => { const c = new Chess(fen); const m = c.move(san); console.log(san, "→", describeMove(fen, m)); };
+t("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "e4");
+t("r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3", "Bb5");
+t("r3k2r/8/8/8/8/8/8/4K1N1 w - - 0 1", "Nf3");
+t("4k3/8/8/3q1r2/8/4N3/8/4K3 w - - 0 1", "Nxd5");
+t("r3k3/8/8/8/2n5/8/8/R3K3 w - - 0 1", "Ra7"); 
+t("6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1", "Ra8#");
+t("4k3/8/2r5/8/8/8/8/1B2K3 w - - 0 1", "Ba2");
+t("q3k3/8/8/8/8/8/8/4K2R w - - 0 1", "Rh8+");
+t("4k3/8/8/2q1r3/8/8/3N4/K7 w - - 0 1", "Nb3");
