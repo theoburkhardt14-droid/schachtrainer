@@ -1,6 +1,6 @@
 // Erkennt neue Versionen auf GitHub Pages, auch wenn Browser oder Startbildschirm-App
 // noch die alte Startseite im Zwischenspeicher haben.
-const BUILD = __BUILD_ID__;
+const BUILD = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : "dev"; // im Entwicklungsserver ggf. nicht gesetzt
 const RELOAD_KEY = "schachtrainer.reloadedFor";
 
 async function latestBuild() {

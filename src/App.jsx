@@ -28,6 +28,17 @@ export default function App() {
 
   useEffect(() => save("kino", kino), [kino]);
 
+  // Kinomodus gibt es nur am PC (breiter Bildschirm + Maus); auf Handy und Tablet bleibt er immer aus
+  const desktopQuery = "(min-width: 901px) and (hover: hover) and (pointer: fine)";
+  const [isDesktop, setIsDesktop] = useState(() => typeof window !== "undefined" && window.matchMedia(desktopQuery).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(desktopQuery);
+    const onChange = () => setIsDesktop(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  const kinoActive = kino && isDesktop;
+
   useEffect(() => {
     const onChange = () => setFull(!!document.fullscreenElement);
     document.addEventListener("fullscreenchange", onChange);
@@ -49,12 +60,12 @@ export default function App() {
       const t = e.target;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (t && ["INPUT", "SELECT", "TEXTAREA"].includes(t.tagName)) return;
-      if (e.key === "k" || e.key === "K") setKino((v) => !v);
+      if ((e.key === "k" || e.key === "K") && isDesktop) setKino((v) => !v);
       else if ((e.key === "f" || e.key === "F") && canFull) toggleFull();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [canFull]);
+  }, [canFull, isDesktop]);
 
   const go = (t) => {
     setTab(t);
@@ -62,7 +73,7 @@ export default function App() {
   };
 
   return (
-    <div className={`app ${kino ? "kino" : ""} ${full ? "full" : ""}`}>
+    <div className={`app ${kinoActive ? "kino" : ""} ${full ? "full" : ""}`}>
       <header className="topbar">
         <div className="brand">
           <img src={pieceUrl(pieceSet, "w", "n")} alt="" />
@@ -98,6 +109,7 @@ export default function App() {
             full={full}
             toggleFull={toggleFull}
             canFull={canFull}
+            showKino={isDesktop}
           />
         )}
       </header>

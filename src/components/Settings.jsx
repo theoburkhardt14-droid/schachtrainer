@@ -4,7 +4,7 @@ import { playCapture, playCheck } from "../lib/sound.js";
 import Switch from "./Switch.jsx";
 
 /** Einstellungen hinter dem Zahnrad: Ansicht (Kino/Vollbild), Figuren, Brett und Töne. */
-export default function Settings({ onClose, kino, setKino, full, toggleFull, canFull }) {
+export default function Settings({ onClose, kino, setKino, full, toggleFull, canFull, showKino = true }) {
   const { pieceSet, setPieceSet, boardTheme, setBoardTheme, soundOn, setSoundOn } = useSettings();
   const ref = useRef(null);
 
@@ -32,12 +32,14 @@ export default function Settings({ onClose, kino, setKino, full, toggleFull, can
         </button>
       </div>
 
-      <h3>Ansicht</h3>
+      {(showKino || canFull) && <h3>Ansicht</h3>}
       <div className="settings-rows">
-        <div className="settings-row">
-          <Switch checked={kino} onChange={setKino} label="Kinomodus" />
-          <span className="muted small">Großes Brett, Bedienung darunter · Taste K</span>
-        </div>
+        {showKino && (
+          <div className="settings-row">
+            <Switch checked={kino} onChange={setKino} label="Kinomodus" />
+            <span className="muted small">Großes Brett, Bedienung darunter · Taste K</span>
+          </div>
+        )}
         {canFull && (
           <div className="settings-row">
             <Switch checked={full} onChange={() => toggleFull()} label="Vollbild" />
